@@ -2,7 +2,6 @@
 
 A real-time YouTube watch-together app with server-authoritative synchronization, clock offset estimation, drift correction, live chat, and configurable playback permissions.
 
-> **Status :** Active Development  
 > **Based on :** [yt-cowatch](https://github.com/GitUtk/yt-cowatch) by GitUtk — substantially refactored and extended.
 
 ---

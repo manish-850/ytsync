@@ -4,7 +4,7 @@ let yt = null;
 let ytPromise = null;
 let searchRequestId = 0;
 
-const initYt = async () => {
+export const initYt = async () => {
   if (yt) return yt;
 
   if (!ytPromise) {

@@ -13,7 +13,7 @@ import {
   getExpectedRoomTime,
   getPublicRoomsData,
 } from "./rooms.js";
-import { fetchSearchResults } from "./youtube.js";
+import { fetchSearchResults, initYt } from "./youtube.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -236,6 +236,15 @@ io.on("connection", (socket) => {
   });
 });
 
-httpServer.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await initYt();
+    httpServer.listen(PORT, () => {
+      console.log(`Server listening on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Error starting server:", error);
+  }
+};
+
+await startServer();
